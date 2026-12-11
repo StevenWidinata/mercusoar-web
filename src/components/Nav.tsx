@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useI18n, type Lang } from '../i18n';
-import { DOWNLOAD_URL } from '../strings';
+import { downloadHref, useRelease } from '../useRelease';
 import { Logo } from './Logo';
 
 export function Nav() {
   const { t, lang, setLang } = useI18n();
   const [solid, setSolid] = useState(false);
+  const release = useRelease();
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 40);
@@ -20,7 +21,7 @@ export function Nav() {
         <Logo />
         <span>Mercusoar</span>
       </a>
-      <nav className="nav__links" aria-label="Main">
+      <nav className="nav__links" aria-label={t.nav.main}>
         <a href="#how">{t.nav.how}</a>
         <a href="#download">{t.nav.download}</a>
         <a href="#makers">{t.nav.makers}</a>
@@ -33,7 +34,7 @@ export function Nav() {
             </button>
           ))}
         </div>
-        <a className="btn btn--primary btn--small" href={DOWNLOAD_URL}>
+        <a className="btn btn--primary btn--small" href={downloadHref(release)}>
           {t.nav.cta}
         </a>
       </div>

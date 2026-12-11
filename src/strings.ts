@@ -1,10 +1,12 @@
 // Every visible string, in English and Bahasa Indonesia.
-// Keep both objects in the same shape: TypeScript checks that `id` matches `en`.
+// `id` is typed as `Strings`, so TypeScript checks both have the same shape.
+// Every number here comes from the team's own research (see mercusoar-proposal/data/claims.md).
 
 export const en = {
   skip: 'Skip to content',
   nav: {
     home: 'Mercusoar home',
+    main: 'Main',
     how: 'How it works',
     download: 'Download',
     makers: 'Makers',
@@ -23,16 +25,112 @@ export const en = {
     hintTouch: 'Tap the water to send a Flare',
     counter: 'Flares sent',
   },
-  sections: {
-    problem: 'Most stuck students stay quiet',
-    how: 'One click sends a Flare',
-    rules: 'Four rules the app keeps',
-    download: 'Get Mercusoar',
-    makers: 'Made by four BINUS students',
-    competition: 'Built for STACK 2026',
+  problem: {
+    title: 'Most stuck students stay quiet',
+    lede: 'A BINUS computer lab has about 40 PCs and two lab assistants. When a student gets stuck, the only way to ask is to raise a hand or call out, in front of everyone.',
+    stats: [
+      { value: '3 in 4', text: 'stuck students in the two classes we observed stayed silent instead of raising a hand' },
+      { value: '36%', text: 'of the students we surveyed sometimes don’t ask, even when they’re stuck' },
+      { value: '49%', text: 'want to know their place in line when they do ask' },
+    ],
+    assistants: 'Both lab assistants we interviewed get called over many times a session, often for a question they just answered at another PC.',
+    source: 'Survey of 45 BINUS Computer Science students, 27 November 2026. Observation of classes LA08 and LB08, 60 students, September to November 2026. Interviews with two lab assistants, 9 November 2026.',
+  },
+  how: {
+    title: 'One click sends a Flare',
+    lede: 'Mercusoar runs on every lab PC. The raised hand becomes a private request on the student’s own screen.',
+    steps: [
+      {
+        title: 'Ask privately',
+        text: 'The student on PC 14 clicks Send a Flare and can add a short question. Nothing appears on any classmate’s screen.',
+        img: 'student-send-flare',
+        alt: 'Student screen with a Send a Flare button and an optional question: “Task 3: my CSS file is not loading”',
+      },
+      {
+        title: 'Get help in a fair order',
+        text: 'The Flare lights up on the assistant’s Lab Chart, a live map of all 40 seats. Oldest Flare first, and one assistant claims it so the other doesn’t walk over too.',
+        img: 'assistant-console',
+        alt: 'Assistant console: the Lab Chart of 40 seats on the left, a queue of Flares with wait timers on the right',
+      },
+      {
+        title: 'Learn together',
+        text: 'When the same question keeps coming up, the assistant puts it on the projector, without the PC number. The whole class learns, and the student stays anonymous.',
+        img: 'projector-view',
+        alt: 'Projector view showing only the question text, with no PC number',
+      },
+    ],
+    caption: 'Screenshots from the working app, with simulated students.',
+  },
+  rules: {
+    title: 'Four rules the app keeps',
+    lede: 'Classroom tools like Veyon, NetSupport School and LanSchool are built for supervision: the teacher can open any screen without asking. Mercusoar is built around four rules instead, and the hub’s code enforces them.',
+    built: 'Built',
+    planned: 'Planned',
+    items: [
+      { name: 'Private by default', built: true, text: 'Students receive only their own Flare. Only the assistants see PC numbers.' },
+      { name: 'Fair by default', built: true, text: 'Oldest Flare first. Only the assistant who claimed a Flare can resolve it.' },
+      { name: 'Consent before access', built: false, text: 'The assistant can view a screen only after the student approves, with a bar on screen and a Stop button.' },
+      { name: 'Local only', built: true, text: 'Every message stays on the lab network. Nothing goes to the internet.' },
+    ],
+  },
+  download: {
+    title: 'Get Mercusoar',
+    lede: 'Free for Windows 10 and 11, 64-bit.',
+    button: 'Download for Windows',
+    checking: 'Checking the latest version',
+    version: 'Version',
+    published: 'Published',
+    noRelease: 'The first installer is being published. Until then, you can run Mercusoar from source.',
+    error: 'Couldn’t check the latest version. The button still downloads the newest installer.',
+    stepsTitle: 'Installing',
+    steps: [
+      'Run Mercusoar-Setup-x64.exe. It installs for your user only, so you don’t need admin rights.',
+      'If Windows says “Windows protected your PC”, click More info, then Run anyway. The installer isn’t code-signed yet.',
+      'To try it on one laptop, open Mercusoar twice. Make the first window Lab assistant, Front (PC 1), which hosts the hub. Join from the second window as a student.',
+    ],
+    more: 'More ways to look',
+    links: {
+      releases: 'All versions and the .msi',
+      checksums: 'SHA-256 checksums',
+      source: 'Run from source',
+      prototype: 'Clickable prototype',
+      figma: 'Figma design file',
+    },
+  },
+  makers: {
+    title: 'Made by four BINUS students',
+    lede: 'Computer Science students at BINUS University, designing for the labs we study in.',
+    people: [
+      { name: 'Steven Widinata', role: 'Team leader, hub and security' },
+      { name: 'Jonathan Jeheskiel', role: 'App and interface' },
+      { name: 'Elxinvy Caitlyn Gunawan', role: 'User research and design' },
+      { name: 'Moses Joshua Lesmana', role: 'Validation and testing' },
+    ],
+  },
+  competition: {
+    title: 'Built for STACK 2026',
+    lede: 'Mercusoar is our entry for STACK 2026 by GDGoC ITB, in Case 1: Smarter Campus and Learning.',
+    timelineTitle: 'So far',
+    timeline: [
+      { date: '27 Sep – 9 Nov', text: 'Observed classes LA08 and LB08' },
+      { date: '9 Nov', text: 'Interviewed two BINUS lab assistants' },
+      { date: '27 Nov', text: 'Surveyed 45 Computer Science students' },
+      { date: '12 – 15 Dec', text: 'Mini-lab trial with 6 to 10 volunteer classmates' },
+      { date: '16 Dec', text: 'Final Day' },
+    ],
+    nextTitle: 'Next',
+    next: [
+      'Beam: see a student’s screen and send a private hint, only after they approve',
+      'Logbook: a history of Flares, with a summary of which tasks were hardest',
+      'Room layouts for every lab, and reconnecting after a restart',
+      'A pilot in a real BINUS lab',
+    ],
   },
   footer: {
     line: 'Mercusoar, a BINUS University team at STACK 2026 by GDGoC ITB',
+    top: 'Back to the surface',
+    code: 'Source code',
+    site: 'Website source',
   },
 };
 
@@ -42,6 +140,7 @@ export const id: Strings = {
   skip: 'Langsung ke konten',
   nav: {
     home: 'Beranda Mercusoar',
+    main: 'Utama',
     how: 'Cara kerja',
     download: 'Unduh',
     makers: 'Pembuat',
@@ -60,19 +159,122 @@ export const id: Strings = {
     hintTouch: 'Ketuk airnya untuk mengirim Flare',
     counter: 'Flare terkirim',
   },
-  sections: {
-    problem: 'Kebanyakan mahasiswa yang bingung memilih diam',
-    how: 'Satu klik mengirim Flare',
-    rules: 'Empat aturan yang dijaga aplikasi',
-    download: 'Dapatkan Mercusoar',
-    makers: 'Dibuat oleh empat mahasiswa BINUS',
-    competition: 'Dibuat untuk STACK 2026',
+  problem: {
+    title: 'Kebanyakan mahasiswa yang bingung memilih diam',
+    lede: 'Satu lab komputer BINUS punya sekitar 40 PC dan dua asisten lab. Kalau mahasiswa bingung, satu-satunya cara bertanya adalah angkat tangan atau memanggil asisten, di depan semua orang.',
+    stats: [
+      { value: '3 dari 4', text: 'mahasiswa yang bingung di dua kelas yang kami amati memilih diam daripada angkat tangan' },
+      { value: '36%', text: 'mahasiswa yang kami survei kadang tidak bertanya, padahal sedang bingung' },
+      { value: '49%', text: 'ingin tahu urutan antrean mereka saat bertanya' },
+    ],
+    assistants: 'Kedua asisten lab yang kami wawancarai dipanggil berkali-kali setiap sesi, sering untuk pertanyaan yang baru saja mereka jawab di PC lain.',
+    source: 'Survei 45 mahasiswa Computer Science BINUS, 27 November 2026. Observasi kelas LA08 dan LB08, 60 mahasiswa, September sampai November 2026. Wawancara dengan dua asisten lab, 9 November 2026.',
+  },
+  how: {
+    title: 'Satu klik mengirim Flare',
+    lede: 'Mercusoar berjalan di setiap PC lab. Angkat tangan diganti dengan permintaan pribadi di layar mahasiswa sendiri.',
+    steps: [
+      {
+        title: 'Bertanya secara pribadi',
+        text: 'Mahasiswa di PC 14 mengklik Send a Flare dan bisa menambahkan pertanyaan singkat. Tidak ada yang muncul di layar teman sekelasnya.',
+        img: 'student-send-flare',
+        alt: 'Layar mahasiswa dengan tombol Send a Flare dan pertanyaan opsional: “Task 3: my CSS file is not loading”',
+      },
+      {
+        title: 'Dibantu sesuai urutan',
+        text: 'Flare menyala di Lab Chart milik asisten, peta langsung dari 40 kursi. Flare paling lama didahulukan, dan satu asisten mengambilnya supaya asisten lain tidak ikut datang.',
+        img: 'assistant-console',
+        alt: 'Konsol asisten: Lab Chart 40 kursi di kiri, antrean Flare dengan waktu tunggu di kanan',
+      },
+      {
+        title: 'Belajar bersama',
+        text: 'Kalau pertanyaan yang sama terus muncul, asisten menampilkannya di proyektor tanpa nomor PC. Satu kelas ikut belajar, dan mahasiswanya tetap anonim.',
+        img: 'projector-view',
+        alt: 'Tampilan proyektor yang hanya menunjukkan teks pertanyaan, tanpa nomor PC',
+      },
+    ],
+    caption: 'Tangkapan layar dari aplikasi yang sudah berjalan, dengan mahasiswa simulasi.',
+  },
+  rules: {
+    title: 'Empat aturan yang dijaga aplikasi',
+    lede: 'Aplikasi kelas seperti Veyon, NetSupport School dan LanSchool dibuat untuk pengawasan: pengajar bisa membuka layar mana pun tanpa izin. Mercusoar dibangun di atas empat aturan, dan kode hub yang menegakkannya.',
+    built: 'Sudah dibuat',
+    planned: 'Direncanakan',
+    items: [
+      { name: 'Pribadi sejak awal', built: true, text: 'Mahasiswa hanya menerima Flare miliknya sendiri. Hanya asisten yang melihat nomor PC.' },
+      { name: 'Adil sejak awal', built: true, text: 'Flare paling lama didahulukan. Hanya asisten yang mengambil Flare yang bisa menyelesaikannya.' },
+      { name: 'Izin sebelum akses', built: false, text: 'Asisten hanya bisa melihat layar setelah mahasiswa menyetujui, dengan bilah di layar dan tombol Stop.' },
+      { name: 'Hanya jaringan lokal', built: true, text: 'Semua pesan tetap di jaringan lab. Tidak ada yang dikirim ke internet.' },
+    ],
+  },
+  download: {
+    title: 'Dapatkan Mercusoar',
+    lede: 'Gratis untuk Windows 10 dan 11, 64-bit.',
+    button: 'Unduh untuk Windows',
+    checking: 'Memeriksa versi terbaru',
+    version: 'Versi',
+    published: 'Dirilis',
+    noRelease: 'Installer pertama sedang dirilis. Sementara itu, kamu bisa menjalankan Mercusoar dari source code.',
+    error: 'Versi terbaru tidak bisa diperiksa. Tombolnya tetap mengunduh installer terbaru.',
+    stepsTitle: 'Cara memasang',
+    steps: [
+      'Jalankan Mercusoar-Setup-x64.exe. Aplikasi terpasang untuk akunmu saja, jadi tidak perlu hak admin.',
+      'Kalau Windows menampilkan “Windows protected your PC”, klik More info, lalu Run anyway. Installer-nya belum punya tanda tangan digital.',
+      'Untuk mencoba di satu laptop, buka Mercusoar dua kali. Jadikan jendela pertama Lab assistant, Front (PC 1), yang menjalankan hub. Gabung dari jendela kedua sebagai mahasiswa.',
+    ],
+    more: 'Cara lain untuk melihat',
+    links: {
+      releases: 'Semua versi dan file .msi',
+      checksums: 'Checksum SHA-256',
+      source: 'Jalankan dari source code',
+      prototype: 'Prototipe yang bisa diklik',
+      figma: 'File desain Figma',
+    },
+  },
+  makers: {
+    title: 'Dibuat oleh empat mahasiswa BINUS',
+    lede: 'Mahasiswa Computer Science di BINUS University, mendesain untuk lab tempat kami sendiri belajar.',
+    people: [
+      { name: 'Steven Widinata', role: 'Ketua tim, hub dan keamanan' },
+      { name: 'Jonathan Jeheskiel', role: 'Aplikasi dan antarmuka' },
+      { name: 'Elxinvy Caitlyn Gunawan', role: 'Riset pengguna dan desain' },
+      { name: 'Moses Joshua Lesmana', role: 'Validasi dan pengujian' },
+    ],
+  },
+  competition: {
+    title: 'Dibuat untuk STACK 2026',
+    lede: 'Mercusoar adalah karya kami untuk STACK 2026 oleh GDGoC ITB, di Case 1: Smarter Campus and Learning.',
+    timelineTitle: 'Sejauh ini',
+    timeline: [
+      { date: '27 Sep – 9 Nov', text: 'Mengamati kelas LA08 dan LB08' },
+      { date: '9 Nov', text: 'Mewawancarai dua asisten lab BINUS' },
+      { date: '27 Nov', text: 'Menyurvei 45 mahasiswa Computer Science' },
+      { date: '12 – 15 Des', text: 'Uji coba mini-lab dengan 6 sampai 10 teman sekelas' },
+      { date: '16 Des', text: 'Final Day' },
+    ],
+    nextTitle: 'Berikutnya',
+    next: [
+      'Beam: melihat layar mahasiswa dan mengirim petunjuk pribadi, hanya setelah mereka setuju',
+      'Logbook: riwayat Flare, dengan ringkasan tugas mana yang paling sulit',
+      'Tata letak ruangan untuk setiap lab, dan tersambung lagi setelah restart',
+      'Uji coba di lab BINUS sungguhan',
+    ],
   },
   footer: {
     line: 'Mercusoar, tim BINUS University di STACK 2026 oleh GDGoC ITB',
+    top: 'Kembali ke permukaan',
+    code: 'Source code aplikasi',
+    site: 'Source code website',
   },
 };
 
-export const DOWNLOAD_URL =
-  'https://github.com/Jonathanjeheskiel/Mercusoar/releases/latest/download/Mercusoar-Setup-x64.exe';
-export const REPO_URL = 'https://github.com/Jonathanjeheskiel/Mercusoar';
+const REPO = 'Jonathanjeheskiel/Mercusoar';
+export const REPO_URL = `https://github.com/${REPO}`;
+export const RELEASES_URL = `${REPO_URL}/releases`;
+export const DOWNLOAD_URL = `${REPO_URL}/releases/latest/download/Mercusoar-Setup-x64.exe`;
+export const CHECKSUMS_URL = `${REPO_URL}/releases/latest/download/SHA256SUMS.txt`;
+export const SOURCE_URL = `${REPO_URL}#getting-started`;
+export const RELEASE_API = `https://api.github.com/repos/${REPO}/releases/latest`;
+export const PROTOTYPE_URL = 'https://mercusoar-prototype.vercel.app';
+export const FIGMA_URL = 'https://www.figma.com/design/MVSDxDAubJHTvxX75jbAkN';
+export const SITE_REPO_URL = 'https://github.com/StevenWidinata/mercusoar-web';

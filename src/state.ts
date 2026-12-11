@@ -38,7 +38,8 @@ export function sectionProgress(): number {
 
 /* ---------- Flares ---------- */
 
-export type Flare = { id: number; x: number; y: number; z: number; born: number };
+/** `fish` is the index of the fish that lights up for this Flare, picked by the fish school. */
+export type Flare = { id: number; x: number; y: number; z: number; born: number; fish?: number };
 export const FLARE_LIFE = 7; // seconds
 
 export const flares: Flare[] = [];
@@ -54,9 +55,10 @@ let count = (() => {
 })();
 const listeners = new Set<() => void>();
 
-export function addFlare(x: number, y: number, z: number, now: number) {
+export function addFlare(x: number, y: number, z: number, now: number, counted = true) {
   flares.push({ id: nextId++, x, y, z, born: now });
   if (flares.length > 6) flares.shift();
+  if (!counted) return;
   count += 1;
   try {
     localStorage.setItem(COUNT_KEY, String(count));

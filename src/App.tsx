@@ -4,7 +4,9 @@ import { Nav } from './components/Nav';
 import { PlayHint } from './components/PlayHint';
 import { useI18n } from './i18n';
 import { measureSections, pointer, prefersReducedMotion } from './state';
-import { DOWNLOAD_URL } from './strings';
+import { Competition, Download, Footer, How, Makers, Problem, Rules } from './components/Sections';
+import { DownloadIcon } from './components/icons';
+import { downloadHref, useRelease } from './useRelease';
 
 const SeaScene = lazy(() => import('./scene/SeaScene'));
 
@@ -33,12 +35,24 @@ function useSmoothScroll(reduced: boolean) {
     window.addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('pointerleave', onLeave);
 
+    // "Deep" = past the hero and before the footer. CSS hides the Flare hint there,
+    // and on phones dims the sea a little so text stays easy to read.
+    const onScroll = () => {
+      const vh = window.innerHeight;
+      const max = document.documentElement.scrollHeight - vh;
+      const deep = window.scrollY > vh * 0.55 && window.scrollY < max - vh * 0.7;
+      document.documentElement.toggleAttribute('data-deep', deep);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
     let lenis: Lenis | undefined;
     if (!reduced) lenis = new Lenis({ lerp: 0.09, anchors: true, autoRaf: true });
 
     return () => {
       ro.disconnect();
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('scroll', onScroll);
       document.removeEventListener('pointerleave', onLeave);
       lenis?.destroy();
     };
@@ -50,6 +64,7 @@ export default function App() {
   const [reduced] = useState(prefersReducedMotion);
   const [webgl] = useState(hasWebGL);
   const [ready, setReady] = useState(false);
+  const release = useRelease();
   useSmoothScroll(reduced);
 
   return (
@@ -73,7 +88,7 @@ export default function App() {
             <h1>{t.hero.title}</h1>
             <p className="lede">{t.hero.lede}</p>
             <div className="actions">
-              <a className="btn btn--primary" href={DOWNLOAD_URL}>
+              <a className="btn btn--primary" href={downloadHref(release)}>
                 <DownloadIcon />
                 {t.hero.primary}
               </a>
@@ -85,41 +100,17 @@ export default function App() {
           </div>
         </section>
 
-        <section className="panel panel--left" id="problem" data-scene>
-          <h2>{t.sections.problem}</h2>
-        </section>
-        <section className="panel panel--right" id="how" data-scene>
-          <h2>{t.sections.how}</h2>
-        </section>
-        <section className="panel panel--left" id="rules" data-scene>
-          <h2>{t.sections.rules}</h2>
-        </section>
-        <section className="panel panel--center" id="download" data-scene>
-          <h2>{t.sections.download}</h2>
-        </section>
-        <section className="panel panel--right" id="makers" data-scene>
-          <h2>{t.sections.makers}</h2>
-        </section>
-        <section className="panel panel--left" id="competition" data-scene>
-          <h2>{t.sections.competition}</h2>
-        </section>
+        <Problem />
+        <How />
+        <Rules />
+        <Download />
+        <Makers />
+        <Competition />
       </main>
 
-      <footer className="footer" data-scene>
-        <p>{t.footer.line}</p>
-      </footer>
+      <Footer />
 
       {webgl && <PlayHint />}
     </>
-  );
-}
-
-function DownloadIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M12 4v11" />
-      <path d="m7 10 5 5 5-5" />
-      <path d="M5 20h14" />
-    </svg>
   );
 }

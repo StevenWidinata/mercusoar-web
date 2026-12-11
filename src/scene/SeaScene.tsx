@@ -1,7 +1,7 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { pointer, sectionProgress } from '../state';
+import { addFlare, pointer, sectionProgress } from '../state';
 import { Fish } from './Fish';
 import { Flares } from './Flares';
 import { Lighthouse } from './Lighthouse';
@@ -28,6 +28,7 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 function CameraRig({ reduced, under }: { reduced: boolean; under: { value: number } }) {
   const { camera, scene, size } = useThree();
   const current = useRef(0);
+  const demoArmed = useRef(true);
   const tmp = useMemo(
     () => ({
       pos: new THREE.Vector3(),
@@ -46,7 +47,7 @@ function CameraRig({ reduced, under }: { reduced: boolean; under: { value: numbe
     scene.background = new THREE.Color(C.fogAbove);
   }, [scene]);
 
-  useFrame((_, delta) => {
+  useFrame((_state, delta) => {
     const dt = Math.min(delta, 0.05);
     const target = sectionProgress();
     // Reduced motion: cut between shots instead of flying.
@@ -80,6 +81,17 @@ function CameraRig({ reduced, under }: { reduced: boolean; under: { value: numbe
 
     camera.position.copy(tmp.pos);
     camera.lookAt(tmp.look);
+
+    // Reaching "How it works" sends one demo Flare (not counted), to the left of the text.
+    if (!portrait && Math.abs(target - 2) < 0.2 && Math.abs(current.current - 2) < 0.3 && demoArmed.current) {
+      demoArmed.current = false;
+      camera.getWorldDirection(tmp.a);
+      tmp.b.crossVectors(tmp.a, camera.up).normalize(); // camera right
+      tmp.a.multiplyScalar(8).add(camera.position).addScaledVector(tmp.b, -3.2);
+      addFlare(tmp.a.x, Math.min(tmp.a.y, -1.2), tmp.a.z, _state.clock.elapsedTime, false);
+    } else if (Math.abs(target - 2) > 0.8) {
+      demoArmed.current = true;
+    }
 
     // Above or under the sea: blend fog and background.
     const u = THREE.MathUtils.smoothstep(-camera.position.y, -0.3, 0.3);

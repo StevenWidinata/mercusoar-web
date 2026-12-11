@@ -7,6 +7,7 @@ import { seeded } from './palette';
 // Where the school may swim (world units). The surface is y = 0.
 const BOX = { x0: -17, x1: 17, y0: -11.5, y1: -1.4, z0: -13, z1: 9 };
 const FISH_COLORS = ['#9cc4d6', '#6aaec0', '#13a89e', '#c6d4e2', '#4f8fae'];
+const AMBER = new THREE.Color('#ffc857');
 
 /** Low-poly fish pointing along +z: a diamond body and a forked tail. */
 function fishGeometry() {
@@ -81,6 +82,8 @@ export function Fish({ count, reduced }: { count: number; reduced: boolean }) {
 
   // Colours are set once, when the mesh mounts.
   const colored = useRef(false);
+  const baseColors = useRef<THREE.Color[]>([]);
+  const lit = useRef(new Set<number>());
   const tmp = useMemo(
     () => ({
       m: new THREE.Matrix4(),
@@ -102,7 +105,11 @@ export function Fish({ count, reduced }: { count: number; reduced: boolean }) {
     if (!im) return;
     if (!colored.current) {
       const rnd = seeded(9);
-      for (let i = 0; i < count; i++) im.setColorAt(i, tmp.c.set(FISH_COLORS[Math.floor(rnd() * FISH_COLORS.length)]));
+      for (let i = 0; i < count; i++) {
+        const c = new THREE.Color(FISH_COLORS[Math.floor(rnd() * FISH_COLORS.length)]);
+        baseColors.current[i] = c;
+        im.setColorAt(i, c);
+      }
       if (im.instanceColor) im.instanceColor.needsUpdate = true;
       colored.current = true;
     }
@@ -208,6 +215,41 @@ export function Fish({ count, reduced }: { count: number; reduced: boolean }) {
       im.setMatrixAt(i, tmp.m);
     }
     im.instanceMatrix.needsUpdate = true;
+
+    // The fish nearest each new Flare is the one who sent it: it glows amber while the Flare lives.
+    const glowing = new Map<number, number>();
+    for (const f of flares) {
+      const age = now - f.born;
+      if (age > FLARE_LIFE) continue;
+      if (f.fish === undefined) {
+        let best = -1;
+        let bestD = Infinity;
+        for (let i = 0; i < count; i++) {
+          if (glowing.has(i)) continue;
+          const d = (pos[i * 3] - f.x) ** 2 + (pos[i * 3 + 1] - Math.min(f.y, -1.8)) ** 2 + (pos[i * 3 + 2] - f.z) ** 2;
+          if (d < bestD) {
+            bestD = d;
+            best = i;
+          }
+        }
+        f.fish = bestD < 64 ? best : -1;
+      }
+      if (f.fish >= 0) glowing.set(f.fish, Math.min(1, age * 3) * Math.min(1, (FLARE_LIFE - age) / 1.5));
+    }
+    let changed = false;
+    for (const i of lit.current) {
+      if (!glowing.has(i)) {
+        im.setColorAt(i, baseColors.current[i]);
+        lit.current.delete(i);
+        changed = true;
+      }
+    }
+    for (const [i, g] of glowing) {
+      im.setColorAt(i, tmp.c.copy(baseColors.current[i]).lerp(AMBER, g));
+      lit.current.add(i);
+      changed = true;
+    }
+    if (changed && im.instanceColor) im.instanceColor.needsUpdate = true;
   });
 
   return <instancedMesh ref={mesh} args={[geometry, material, count]} frustumCulled={false} />;
