@@ -93,3 +93,11 @@ export const pointer = { x: 0, y: 0, active: false };
 
 export const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * Phones and tablets: touch-first or narrow screens. They get a lighter sea
+ * (no fish school, no Flares, fewer particles) so scrolling stays smooth.
+ */
+export const isMobile =
+  typeof window !== 'undefined' &&
+  (window.matchMedia('(hover: none) and (pointer: coarse)').matches || window.innerWidth < 760);

@@ -1,7 +1,7 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { addFlare, pointer, sectionProgress } from '../state';
+import { addFlare, isMobile, pointer, sectionProgress } from '../state';
 import { Fish } from './Fish';
 import { Flares } from './Flares';
 import { Lighthouse } from './Lighthouse';
@@ -83,7 +83,7 @@ function CameraRig({ reduced, under }: { reduced: boolean; under: { value: numbe
     camera.lookAt(tmp.look);
 
     // Reaching "How it works" sends one demo Flare (not counted), to the left of the text.
-    if (!portrait && Math.abs(target - 2) < 0.2 && Math.abs(current.current - 2) < 0.3 && demoArmed.current) {
+    if (!portrait && !isMobile && Math.abs(target - 2) < 0.2 && Math.abs(current.current - 2) < 0.3 && demoArmed.current) {
       demoArmed.current = false;
       camera.getWorldDirection(tmp.a);
       tmp.b.crossVectors(tmp.a, camera.up).normalize(); // camera right
@@ -107,14 +107,15 @@ function CameraRig({ reduced, under }: { reduced: boolean; under: { value: numbe
 }
 
 export default function SeaScene({ reduced, onReady }: { reduced: boolean; onReady: () => void }) {
-  const small = typeof window !== 'undefined' && window.innerWidth < 760;
+  // Phones: no fish school, no Flares, fewer particles and pixels. Desktop is unchanged.
+  const small = isMobile;
   const under = useMemo(() => ({ value: 0 }), []);
 
   return (
     <Canvas
       className="sea"
-      dpr={[1, small ? 1.5 : 1.75]}
-      gl={{ antialias: true, powerPreference: 'high-performance' }}
+      dpr={[1, small ? 1.25 : 1.75]}
+      gl={{ antialias: !small, powerPreference: 'high-performance' }}
       camera={{ fov: 42, near: 0.1, far: 420, position: SHOTS[0].pos }}
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping;
@@ -130,11 +131,11 @@ export default function SeaScene({ reduced, onReady }: { reduced: boolean; onRea
       <directionalLight position={[24, 16, 40]} intensity={0.8} color="#a9c1ea" />
       <Sky />
       <Lighthouse />
-      <Water segments={small ? 80 : 140} />
+      <Water segments={small ? 60 : 140} />
       <Seabed />
-      <Fish count={small ? 70 : 150} reduced={reduced} />
-      <Flares />
-      <MarineSnow count={small ? 220 : 480} under={under} />
+      {!small && <Fish count={150} reduced={reduced} />}
+      {!small && <Flares />}
+      <MarineSnow count={small ? 120 : 480} under={under} />
     </Canvas>
   );
 }

@@ -3,7 +3,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { Nav } from './components/Nav';
 import { PlayHint } from './components/PlayHint';
 import { useI18n } from './i18n';
-import { measureSections, pointer, prefersReducedMotion } from './state';
+import { isMobile, measureSections, pointer, prefersReducedMotion } from './state';
 import { Competition, Download, Footer, How, Makers, Problem, Rules } from './components/Sections';
 import { DownloadIcon } from './components/icons';
 import { downloadHref, useRelease } from './useRelease';
@@ -110,7 +110,7 @@ export default function App() {
 
       <Footer />
 
-      {webgl && <PlayHint />}
+      {webgl && !isMobile && <PlayHint />}
     </>
   );
 }
