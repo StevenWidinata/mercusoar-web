@@ -23,11 +23,13 @@ async function fetchRelease(): Promise<Release> {
 
   try {
     const res = await fetch(RELEASE_API, { headers: { Accept: 'application/vnd.github+json' } });
+    if (!res.ok) return { state: 'error' };
+    type GhRelease = { draft?: boolean; prerelease?: boolean; tag_name?: unknown; published_at?: unknown; assets?: { name?: unknown; size?: unknown }[] };
+    const list: unknown = await res.json();
+    const data = Array.isArray(list) ? (list as GhRelease[]).find((r) => !r.draft && !r.prerelease) : undefined;
     let value: Release;
-    if (res.status === 404) value = { state: 'none' };
-    else if (!res.ok) return { state: 'error' };
+    if (!data) value = { state: 'none' };
     else {
-      const data: { tag_name?: unknown; published_at?: unknown; assets?: { name?: unknown; size?: unknown }[] } = await res.json();
       const asset = Array.isArray(data.assets) ? data.assets.find((a) => a.name === ASSET) : undefined;
       if (!asset) value = { state: 'none' };
       else

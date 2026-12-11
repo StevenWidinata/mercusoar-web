@@ -80,6 +80,13 @@ export const flareCount = {
   },
 };
 
+/** The "Send a Flare" button asks the scene for a Flare; the scene registers how. */
+let flareRequest: (() => void) | null = null;
+export const flareButton = {
+  register: (fn: (() => void) | null) => void (flareRequest = fn),
+  press: () => flareRequest?.(),
+};
+
 /* ---------- Pointer, in normalised device coordinates ---------- */
 
 export const pointer = { x: 0, y: 0, active: false };

@@ -21,8 +21,9 @@ export const en = {
     note: 'Free for Windows 10 and 11',
   },
   play: {
-    hint: 'Click the water to send a Flare',
-    hintTouch: 'Tap the water to send a Flare',
+    button: 'Send a Flare',
+    hint: 'or click the water',
+    hintTouch: 'or tap the water',
     counter: 'Flares sent',
   },
   problem: {
@@ -77,7 +78,7 @@ export const en = {
     title: 'Get Mercusoar',
     lede: 'Free for Windows 10 and 11, 64-bit.',
     button: 'Download for Windows',
-    checking: 'Checking the latest version',
+    checking: 'Checking the latest version…',
     version: 'Version',
     published: 'Published',
     noRelease: 'The first installer is being published. Until then, you can run Mercusoar from source.',
@@ -155,8 +156,9 @@ export const id: Strings = {
     note: 'Gratis untuk Windows 10 dan 11',
   },
   play: {
-    hint: 'Klik airnya untuk mengirim Flare',
-    hintTouch: 'Ketuk airnya untuk mengirim Flare',
+    button: 'Kirim Flare',
+    hint: 'atau klik airnya',
+    hintTouch: 'atau ketuk airnya',
     counter: 'Flare terkirim',
   },
   problem: {
@@ -211,7 +213,7 @@ export const id: Strings = {
     title: 'Dapatkan Mercusoar',
     lede: 'Gratis untuk Windows 10 dan 11, 64-bit.',
     button: 'Unduh untuk Windows',
-    checking: 'Memeriksa versi terbaru',
+    checking: 'Memeriksa versi terbaru…',
     version: 'Versi',
     published: 'Dirilis',
     noRelease: 'Installer pertama sedang dirilis. Sementara itu, kamu bisa menjalankan Mercusoar dari source code.',
@@ -274,7 +276,8 @@ export const RELEASES_URL = `${REPO_URL}/releases`;
 export const DOWNLOAD_URL = `${REPO_URL}/releases/latest/download/Mercusoar-Setup-x64.exe`;
 export const CHECKSUMS_URL = `${REPO_URL}/releases/latest/download/SHA256SUMS.txt`;
 export const SOURCE_URL = `${REPO_URL}#getting-started`;
-export const RELEASE_API = `https://api.github.com/repos/${REPO}/releases/latest`;
+// The list endpoint answers [] when nothing is published (releases/latest would answer 404)
+export const RELEASE_API = `https://api.github.com/repos/${REPO}/releases?per_page=10`;
 export const PROTOTYPE_URL = 'https://mercusoar-prototype.vercel.app';
 export const FIGMA_URL = 'https://www.figma.com/design/MVSDxDAubJHTvxX75jbAkN';
 export const SITE_REPO_URL = 'https://github.com/StevenWidinata/mercusoar-web';

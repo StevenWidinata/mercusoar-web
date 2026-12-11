@@ -5,6 +5,8 @@ export type Lang = 'en' | 'id';
 const KEY = 'mercusoar-lang';
 
 function initialLang(): Lang {
+  const fromUrl = new URLSearchParams(location.search).get('lang');
+  if (fromUrl === 'en' || fromUrl === 'id') return fromUrl;
   try {
     const saved = localStorage.getItem(KEY);
     if (saved === 'en' || saved === 'id') return saved;
@@ -22,6 +24,10 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    const url = new URL(location.href);
+    if (lang === 'id') url.searchParams.set('lang', 'id');
+    else url.searchParams.delete('lang');
+    history.replaceState(history.state, '', url);
     try {
       localStorage.setItem(KEY, lang);
     } catch {

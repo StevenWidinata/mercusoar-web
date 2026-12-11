@@ -1,7 +1,7 @@
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { FLARE_LIFE, addFlare, flares, pruneFlares } from '../state';
+import { FLARE_LIFE, addFlare, flareButton, flares, pruneFlares } from '../state';
 import { C } from './palette';
 
 const POOL = 6;
@@ -32,27 +32,64 @@ function useFlareSpawner() {
     const surface = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
     const hit = new THREE.Vector3();
 
-    const onClick = (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target?.closest('a, button, input, select, textarea, label, summary, [data-no-flare]')) return;
-      if (window.getSelection()?.toString()) return;
-      ndc.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+    /** Send a Flare through a point on screen (normalised -1..1). Returns false if it hit the sky. */
+    const spawn = (x: number, y: number) => {
+      ndc.set(x, y);
       ray.setFromCamera(ndc, camera);
       const now = clock.elapsedTime;
-
       if (camera.position.y > 0.3) {
-        // Above the sea: the Flare lands on the water where you clicked. Clicking the sky does nothing.
-        if (!ray.ray.intersectPlane(surface, hit)) return;
-        if (hit.distanceTo(camera.position) > 70) return;
+        // Above the sea: the Flare lands on the water. Clicking the sky does nothing.
+        if (!ray.ray.intersectPlane(surface, hit)) return false;
+        if (hit.distanceTo(camera.position) > 70) return false;
         addFlare(hit.x, 0.15, hit.z, now);
       } else {
         // Under the sea: the Flare appears a few metres in front of you.
         hit.copy(ray.ray.origin).addScaledVector(ray.ray.direction, 8);
         addFlare(hit.x, Math.min(hit.y, -1), hit.z, now);
       }
+      return true;
     };
+
+    const onClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('a, button, input, select, textarea, label, summary, [data-no-flare]')) return;
+      if (window.getSelection()?.toString()) return;
+      spawn((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+    };
+
+    // The button picks a spot in open water that is in view, not hidden by the rock,
+    // and (on wide screens) not under the text on the left.
+    const rock = new THREE.Vector3(0, 0.8, 0);
+    const seg = new THREE.Line3();
+    const near = new THREE.Vector3();
+    const p = new THREE.Vector3();
+    const fromButton = () => {
+      const now = clock.elapsedTime;
+      if (camera.position.y <= 0.3) {
+        spawn((Math.random() - 0.5) * 1.2, (Math.random() - 0.5) * 0.8);
+        return;
+      }
+      const wide = window.innerWidth > window.innerHeight;
+      for (let i = 0; i < 40; i++) {
+        p.set((Math.random() - 0.5) * 44, 0.15, -14 + Math.random() * 30);
+        if (p.distanceTo(rock) < 6) continue;
+        seg.set(camera.position, p);
+        seg.closestPointToPoint(rock, true, near);
+        if (near.distanceTo(rock) < 4.8) continue; // behind the rock
+        const s = p.clone().project(camera);
+        if (s.z > 1 || s.y > -0.15 || s.y < -0.9 || s.x > 0.92 || s.x < (wide ? 0.05 : -0.85)) continue;
+        addFlare(p.x, p.y, p.z, now);
+        return;
+      }
+      spawn(0.5, -0.6); // fallback
+    };
+
     window.addEventListener('click', onClick);
-    return () => window.removeEventListener('click', onClick);
+    flareButton.register(fromButton);
+    return () => {
+      window.removeEventListener('click', onClick);
+      flareButton.register(null);
+    };
   }, [camera, clock]);
 }
 

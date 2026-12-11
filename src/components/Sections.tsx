@@ -134,7 +134,12 @@ export function Download() {
                 <span>
                   {d.version} {release.version}
                 </span>
-                {release.sizeMB !== null && <span>{release.sizeMB.toFixed(1)} MB</span>}
+                {release.sizeMB !== null && (
+                  <span>
+                    {new Intl.NumberFormat(lang === 'id' ? 'id-ID' : 'en-GB', { maximumFractionDigits: 1 }).format(release.sizeMB)}
+                    {'\u00a0'}MB
+                  </span>
+                )}
                 <span>
                   {d.published} {date.format(release.published)}
                 </span>

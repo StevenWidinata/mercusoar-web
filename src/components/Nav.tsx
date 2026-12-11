@@ -19,7 +19,7 @@ export function Nav() {
     <header className={`nav${solid ? ' nav--solid' : ''}`}>
       <a className="nav__brand" href="#top" aria-label={t.nav.home}>
         <Logo />
-        <span>Mercusoar</span>
+        <span translate="no">Mercusoar</span>
       </a>
       <nav className="nav__links" aria-label={t.nav.main}>
         <a href="#how">{t.nav.how}</a>

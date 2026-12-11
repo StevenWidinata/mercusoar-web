@@ -2,7 +2,7 @@
 
 The download page for [Mercusoar](https://github.com/Jonathanjeheskiel/Mercusoar), a Windows app for anonymous help requests in university computer labs. Built for STACK 2026 by GDGoC ITB.
 
-The page is one 3D night sea. You start above the water at the lighthouse, and scrolling dives the camera under the surface and through a school of fish. Click or tap the water to send a Flare: nearby fish swim to it and the lighthouse beam turns to find it, the same loop as the app.
+The page is one 3D night sea. You start above the water at the lighthouse, and scrolling dives the camera under the surface and through a school of fish. Click or tap the water, or press the Send a Flare button (it works from the keyboard too), to send a Flare. The nearest fish lights up amber, the others swim to it, and the lighthouse beam turns to find it, the same loop as the app.
 
 ## Run it
 
@@ -24,6 +24,10 @@ npm run lint
 - With `prefers-reduced-motion`, there's no smooth scrolling and the camera cuts between shots instead of flying. Without WebGL, a flat night-sea background shows instead
 
 The Download button links to `releases/latest/download/Mercusoar-Setup-x64.exe` on the app's repo. The app repo's release workflow uploads a file with that name, so the link always gets the newest version.
+
+## Deploying
+
+`vercel.json` sets the security headers (a strict Content-Security-Policy that allows only this site and `api.github.com`) and long caching for the hashed files in `/assets`. The Download section reads the latest release from the GitHub API and caches it for 10 minutes per visitor.
 
 ## Project structure
 
