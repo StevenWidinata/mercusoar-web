@@ -1,5 +1,7 @@
 # Mercusoar website
 
+Live at **https://mercusoar-web.vercel.app**
+
 The download page for [Mercusoar](https://github.com/Jonathanjeheskiel/Mercusoar), a Windows app for anonymous help requests in university computer labs. Built for STACK 2026 by GDGoC ITB.
 
 The page is one 3D night sea. You start above the water at the lighthouse, and scrolling dives the camera under the surface and through a school of fish. Click or tap the water, or press the Send a Flare button (it works from the keyboard too), to send a Flare. The nearest fish lights up amber, the others swim to it, and the lighthouse beam turns to find it, the same loop as the app.
