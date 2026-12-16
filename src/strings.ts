@@ -43,15 +43,21 @@ export const en = {
     steps: [
       {
         title: 'Ask privately',
-        text: 'The student on PC 14 clicks Send a Flare and can add a short question. Nothing appears on any classmate’s screen. Cancelling asks first, so a misclick never costs a place in line.',
+        text: 'The student on PC 14 types a short question, adds the task number if they know it, and clicks Send a Flare. Nothing appears on any classmate’s screen. Cancelling asks first, so a misclick never costs a place in line.',
         img: 'student-send-flare',
-        alt: 'Student screen with a Send a Flare button and an optional question: “Task 3: my CSS file is not loading”',
+        alt: 'Student screen with task number 3, the question “my CSS file is not loading” and a Send a Flare button',
       },
       {
         title: 'Get help in a fair order',
         text: 'The Flare lights up on the assistant’s Lab Chart, a live map of all 40 seats. Oldest Flare first, and one assistant claims it so the other doesn’t walk over too. Releasing it back to the queue asks first as well.',
         img: 'assistant-console',
         alt: 'Assistant console: the Lab Chart of 40 seats on the left, a queue of Flares with wait timers on the right',
+      },
+      {
+        title: 'See the screen, with permission',
+        text: 'The assistant who took the Flare can ask to see that student’s screen. Nothing is shown until the student presses Allow, and a bar with a Stop button stays on their screen. The assistant sees it live, sends a hint only that student sees, and after a second Allow can click and type to show the fix.',
+        img: 'beam-view',
+        alt: 'Beam: PC 14’s code editor shown live to the assistant, with Request control, Minimize and Stop buttons and the hint that was sent',
       },
       {
         title: 'Learn together',
@@ -70,7 +76,7 @@ export const en = {
     items: [
       { name: 'Private by default', built: true, text: 'Students receive only their own Flare. Only the assistants see PC numbers.' },
       { name: 'Fair by default', built: true, text: 'Oldest Flare first. Only the assistant who claimed a Flare can resolve it.' },
-      { name: 'Consent before access', built: false, text: 'The assistant can view a screen only after the student approves, with a bar on screen and a Stop button.' },
+      { name: 'Consent before access', built: true, text: 'The assistant can see a screen only after the student approves, and control it only after a second approval. A bar with a Stop button stays on the student’s screen the whole time.' },
       { name: 'Local only', built: true, text: 'Every message stays on the lab network. Nothing goes to the internet.' },
     ],
   },
@@ -88,6 +94,7 @@ export const en = {
       'Run Mercusoar-Setup-x64.exe. It installs for your user only, so you don’t need admin rights.',
       'If Windows says “Windows protected your PC”, click More info, then Run anyway. The installer isn’t code-signed yet.',
       'To try it on one laptop, open Mercusoar twice. Make the first window Lab assistant, Front (PC 1), which hosts the hub. Join from the second window as a student.',
+      'For a demo, click Add 5 simulated students on the assistant screen to fill the lab. Show screen control with the student on a second laptop.',
     ],
     more: 'More ways to look',
     links: {
@@ -119,11 +126,11 @@ export const en = {
       { date: '28 Nov – 10 Dec', text: 'Surveyed 205 more, 250 students in total' },
       { date: '12 – 15 Dec', text: 'Mini-lab trial with 6 to 10 volunteer classmates' },
       { date: '16 Dec', text: 'Final Day' },
+      { date: '17 Dec', text: 'Version 0.4.0: screen control with a second approval, a faster Beam, and a question on every Flare' },
     ],
     nextTitle: 'Next',
     next: [
-      'Beam: see a student’s screen and send a private hint, only after they approve',
-      'Logbook: a history of Flares, with a summary of which tasks were hardest',
+      'A session summary from the Logbook, showing which tasks students struggled with most',
       'Room layouts for every lab, and reconnecting after a restart',
       'A pilot in a real BINUS lab',
     ],
@@ -179,15 +186,21 @@ export const id: Strings = {
     steps: [
       {
         title: 'Bertanya secara pribadi',
-        text: 'Mahasiswa di PC 14 mengklik Send a Flare dan bisa menambahkan pertanyaan singkat. Tidak ada yang muncul di layar teman sekelasnya. Membatalkan Flare selalu minta konfirmasi dulu, jadi salah klik tidak membuat urutan antrean hilang.',
+        text: 'Mahasiswa di PC 14 menulis pertanyaan singkat, menambahkan nomor tugas kalau tahu, lalu mengklik Send a Flare. Tidak ada yang muncul di layar teman sekelasnya. Membatalkan Flare selalu minta konfirmasi dulu, jadi salah klik tidak membuat urutan antrean hilang.',
         img: 'student-send-flare',
-        alt: 'Layar mahasiswa dengan tombol Send a Flare dan pertanyaan opsional: “Task 3: my CSS file is not loading”',
+        alt: 'Layar mahasiswa dengan nomor tugas 3, pertanyaan “my CSS file is not loading” dan tombol Send a Flare',
       },
       {
         title: 'Dibantu sesuai urutan',
         text: 'Flare menyala di Lab Chart milik asisten, peta langsung dari 40 kursi. Flare paling lama didahulukan, dan satu asisten mengambilnya supaya asisten lain tidak ikut datang. Mengembalikan Flare ke antrean juga minta konfirmasi dulu.',
         img: 'assistant-console',
         alt: 'Konsol asisten: Lab Chart 40 kursi di kiri, antrean Flare dengan waktu tunggu di kanan',
+      },
+      {
+        title: 'Melihat layar, dengan izin',
+        text: 'Asisten yang mengambil Flare bisa meminta untuk melihat layar mahasiswa itu. Tidak ada yang ditampilkan sampai mahasiswa menekan Allow, dan bilah dengan tombol Stop tetap ada di layarnya. Asisten melihat layarnya secara langsung, mengirim petunjuk yang hanya dilihat mahasiswa itu, dan setelah Allow kedua bisa mengklik dan mengetik untuk menunjukkan perbaikannya.',
+        img: 'beam-view',
+        alt: 'Beam: editor kode PC 14 ditampilkan langsung ke asisten, dengan tombol Request control, Minimize dan Stop serta petunjuk yang sudah dikirim',
       },
       {
         title: 'Belajar bersama',
@@ -206,7 +219,7 @@ export const id: Strings = {
     items: [
       { name: 'Pribadi sejak awal', built: true, text: 'Mahasiswa hanya menerima Flare miliknya sendiri. Hanya asisten yang melihat nomor PC.' },
       { name: 'Adil sejak awal', built: true, text: 'Flare paling lama didahulukan. Hanya asisten yang mengambil Flare yang bisa menyelesaikannya.' },
-      { name: 'Izin sebelum akses', built: false, text: 'Asisten hanya bisa melihat layar setelah mahasiswa menyetujui, dengan bilah di layar dan tombol Stop.' },
+      { name: 'Izin sebelum akses', built: true, text: 'Asisten hanya bisa melihat layar setelah mahasiswa menyetujui, dan mengendalikannya hanya setelah persetujuan kedua. Bilah dengan tombol Stop tetap ada di layar mahasiswa selama itu.' },
       { name: 'Hanya jaringan lokal', built: true, text: 'Semua pesan tetap di jaringan lab. Tidak ada yang dikirim ke internet.' },
     ],
   },
@@ -224,6 +237,7 @@ export const id: Strings = {
       'Jalankan Mercusoar-Setup-x64.exe. Aplikasi terpasang untuk akunmu saja, jadi tidak perlu hak admin.',
       'Kalau Windows menampilkan “Windows protected your PC”, klik More info, lalu Run anyway. Installer-nya belum punya tanda tangan digital.',
       'Untuk mencoba di satu laptop, buka Mercusoar dua kali. Jadikan jendela pertama Lab assistant, Front (PC 1), yang menjalankan hub. Gabung dari jendela kedua sebagai mahasiswa.',
+      'Untuk demo, klik Add 5 simulated students di layar asisten untuk mengisi lab. Tunjukkan kendali layar dengan mahasiswa di laptop kedua.',
     ],
     more: 'Cara lain untuk melihat',
     links: {
@@ -255,11 +269,11 @@ export const id: Strings = {
       { date: '28 Nov – 10 Des', text: 'Menyurvei 205 mahasiswa lagi, total 250' },
       { date: '12 – 15 Des', text: 'Uji coba mini-lab dengan 6 sampai 10 teman sekelas' },
       { date: '16 Des', text: 'Final Day' },
+      { date: '17 Des', text: 'Versi 0.4.0: kendali layar dengan persetujuan kedua, Beam yang lebih cepat, dan pertanyaan di setiap Flare' },
     ],
     nextTitle: 'Berikutnya',
     next: [
-      'Beam: melihat layar mahasiswa dan mengirim petunjuk pribadi, hanya setelah mereka setuju',
-      'Logbook: riwayat Flare, dengan ringkasan tugas mana yang paling sulit',
+      'Ringkasan sesi dari Logbook, yang menunjukkan tugas mana yang paling menyulitkan mahasiswa',
       'Tata letak ruangan untuk setiap lab, dan tersambung lagi setelah restart',
       'Uji coba di lab BINUS sungguhan',
     ],
