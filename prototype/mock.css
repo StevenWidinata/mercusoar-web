@@ -1,0 +1,47 @@
+/* Prototype-only styles. Tokens and base styles come from app.css,
+   a copy of the real app's App.css + screens.css. */
+html, body { height: 100%; }
+
+/* The student's own screen, simulated: what Beam shows. */
+.mock-desktop {
+  width: 100%; height: 100%; min-height: 300px; display: grid; grid-template-rows: 26px 1fr;
+  background: #1e1e1e; color: #d4d4d4; font-family: "Segoe UI", system-ui, sans-serif; text-align: left;
+}
+.mock-desktop.zoom-100 { zoom: 1.15; }
+.mock-desktop.zoom-150 { zoom: 1.5; }
+.m-title { background: #2d2d2d; color: #bbb; font-size: 11px; padding: 6px 10px; white-space: nowrap; overflow: hidden; }
+.m-main { display: grid; grid-template-columns: 110px minmax(0, 1.4fr) minmax(0, 1fr); min-height: 0; }
+.m-tree { background: #252526; font-size: 11px; padding: 6px 0; }
+.m-tree p { margin: 0; padding: 2px 10px; white-space: nowrap; }
+.m-tree .m-h { color: #999; font-size: 10px; }
+.m-tree .m-in { padding-left: 22px; }
+.m-tree .m-on { background: #37373d; }
+.m-code { font: 12px/1.75 Consolas, ui-monospace, monospace; padding: 8px 0; border-right: 1px solid #333; overflow: hidden; }
+.m-line { display: block; width: 100%; white-space: nowrap; padding-right: 8px; }
+.m-code .ln { display: inline-block; width: 28px; padding-right: 8px; text-align: right; color: #6e7681; }
+.m-code .t { color: #569cd6; } .m-code .a { color: #9cdcfe; } .m-code .s { color: #ce9178; } .m-code .c { color: #6a9955; }
+.m-bad { background: rgb(255 154 138 / 0.16); }
+.m-good { background: rgb(19 168 158 / 0.2); }
+button.m-click {
+  font: inherit; color: inherit; text-align: left; border: 0; border-radius: 0; cursor: text; padding: 0 8px 0 0;
+  outline: 1px dashed var(--color-teal); outline-offset: -1px;
+}
+button.m-click:hover { background: rgb(255 154 138 / 0.28); }
+.m-page { background: #fff; color: #222; font: 13px/1.4 "Times New Roman", serif; padding: 10px 12px; }
+.m-page h3 { margin: 0 0 4px; font-size: 18px; }
+.m-page p { margin: 0; }
+.m-page .m-addr { font: 10px "Segoe UI", sans-serif; color: #555; background: #eee; border-radius: 10px; padding: 3px 8px; margin-bottom: 10px; }
+.m-styled h3 { font-family: "Segoe UI", sans-serif; color: #fff; background: #0b2545; padding: 14px 12px; border-radius: 6px; }
+.m-styled { font-family: "Segoe UI", sans-serif; }
+
+/* Assistant: session summary (planned) */
+.sum-layout { padding: var(--space-4) var(--space-6) var(--space-6); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-4); align-items: start; }
+.sum-title { margin: var(--space-4) var(--space-6) 0; display: flex; justify-content: space-between; align-items: baseline; }
+.sum-title h1 { font-size: 1.35rem; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin: var(--space-4) var(--space-6) 0; }
+.stat { background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-3) var(--space-4); }
+.stat b { display: block; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--color-text-muted); font-size: 0.85rem; }
+.repeat { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); font-size: 0.9rem; }
+.repeat li { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border); }
+.repeat li span:last-child { color: var(--color-text-muted); white-space: nowrap; }

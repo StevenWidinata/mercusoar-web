@@ -1,0 +1,85 @@
+/* Prototype shell around the app screens. App tokens come from app.css. */
+body { background: #04111f; }
+.proto-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+  padding: 20px 32px; border-bottom: 1px solid var(--color-border);
+}
+.proto-title { display: flex; gap: 14px; align-items: center; }
+.proto-title h1 { font-size: 1.25rem; }
+.proto-title p { margin: 2px 0 0; color: var(--color-text-muted); font-size: 0.9rem; max-width: 640px; }
+.proto-tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.legend-pill { font-size: 0.8rem; padding: 4px 10px; border-radius: 6px; }
+.legend-pill.built { background: rgba(19, 168, 158, 0.16); border: 1px solid var(--color-teal); }
+.legend-pill.planned { border: 1px dashed var(--color-text-muted); color: var(--color-text-muted); }
+.btn-secondary.small { min-height: 36px; padding: 0 14px; font-size: 0.875rem; }
+
+.steps { list-style: none; display: flex; gap: 8px; flex-wrap: wrap; margin: 0; padding: 16px 32px 0; }
+.steps li {
+  font-size: 0.85rem; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+.steps li.planned { border-style: dashed; }
+.steps li.done { color: var(--color-text); border-color: var(--color-teal); }
+.steps li.now { color: var(--color-navy); background: var(--color-amber); border-color: var(--color-amber); font-weight: 600; }
+
+.stage { display: grid; grid-template-columns: minmax(340px, 5fr) minmax(0, 8fr); gap: 24px; padding: 16px 32px 24px; align-items: start; }
+@media (max-width: 1000px) { .stage { grid-template-columns: 1fr; } }
+.device-label { margin: 0 0 8px; font-size: 0.85rem; color: var(--color-text-muted); }
+.window {
+  border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; background: var(--color-bg);
+  min-height: 600px; display: flex; flex-direction: column;
+}
+.window .screen { min-height: 600px; flex: 1; }
+.window .topbar { padding: 10px 16px; }
+.window .student-center { padding: 20px; }
+.window .assistant-layout { grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr); padding: 16px; }
+@media (max-width: 1300px) { .window .assistant-layout { grid-template-columns: 1fr; } }
+.window .queue-card { max-height: none; overflow: visible; }
+.window .seat { min-height: 0; aspect-ratio: 1.15; font-size: 0.85rem; }
+.window .assistant-layout .card { padding: 16px; }
+
+.planned-box { border: 1px dashed var(--color-text-muted) !important; position: relative; }
+.planned-tag {
+  display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 4px;
+  border: 1px dashed var(--color-text-muted); color: var(--color-text-muted); margin-bottom: 8px;
+}
+.tip { margin: 0; font-size: 0.85rem; color: var(--color-amber); }
+
+/* The app's Beam panel and minimized view are position: fixed to the whole
+   window. The transform makes each device frame their window. */
+.window { position: relative; transform: translateZ(0); }
+.window .beam-panel { padding: 12px 16px; }
+.window .beam-head { gap: 8px; }
+.window .beam-screen { flex: none; aspect-ratio: 16 / 10; min-height: 0; }
+.window .beam-hint-row { flex-wrap: wrap; }
+.window .beam-hint-row input { min-width: 200px; }
+.window .beam-mini { left: 16px; bottom: 16px; width: 260px; }
+.window .beam-mini-screen .mock-desktop { pointer-events: none; zoom: 0.55; min-height: 0; }
+
+/* Student sharing: the app's window becomes a bar on top of their own screen. */
+.student-desktop { position: relative; flex: 1; display: flex; min-height: 600px; }
+.student-desktop > .mock-desktop { flex: 1; height: auto; }
+.bar-host { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: min(560px, calc(100% - 20px)); box-shadow: 0 8px 24px rgb(0 0 0 / 0.45); }
+.bar-host .beam-bar { min-height: 0; }
+.bar-host .beam-bar-mini { width: 340px; margin: 0 auto; }
+.tip-float { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 8px 12px; border-radius: 8px; background: rgb(11 37 69 / 0.92); }
+.window .stats { margin: 16px 16px 0; grid-template-columns: repeat(2, 1fr); }
+.window .sum-layout { grid-template-columns: 1fr; padding: 16px; }
+.window .sum-title { margin: 16px 16px 0; }
+.proto-foot { padding: 0 32px 32px; margin: 0; font-size: 0.8rem; color: var(--color-text-muted); }
+.seat-flare { animation: none !important; }
+button:focus-visible { outline: 3px solid var(--color-amber); outline-offset: 2px; }
+
+html { background: #04111f; }
+html, body { height: auto; min-height: 100%; }
+
+/* Confirm before an action that can't be undone (same as the app) */
+.confirm-inline { display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 12px 16px; border-radius: var(--radius); background: rgb(255 154 138 / 0.08); }
+.confirm-q { margin: 0; font-weight: 600; }
+.confirm-d { margin: 0; color: var(--color-text-muted); font-size: 0.9rem; }
+.confirm-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.confirm-actions .btn-secondary { padding: 0 24px; }
+.confirm-small { flex-basis: 100%; padding: 8px 12px; }
+.confirm-small .confirm-d { font-size: 0.8rem; }
+.btn-danger { color: var(--color-error); border-color: rgb(255 154 138 / 0.55); }
+.btn-danger:hover { border-color: var(--color-error); background: rgb(255 154 138 / 0.1); }
