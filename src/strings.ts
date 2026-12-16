@@ -31,11 +31,11 @@ export const en = {
     lede: 'A BINUS computer lab has about 40 PCs and two lab assistants. When a student gets stuck, the only way to ask is to raise a hand or call out, in front of everyone.',
     stats: [
       { value: '3 in 4', text: 'stuck students in the two classes we observed stayed silent instead of raising a hand' },
-      { value: '36%', text: 'of the students we surveyed sometimes don’t ask, even when they’re stuck' },
-      { value: '49%', text: 'want to know their place in line when they do ask' },
+      { value: '64%', text: 'of the 250 students we surveyed sometimes choose not to ask, even when they’re stuck' },
+      { value: '69%', text: 'need to know their place in line to judge how long they’ll wait' },
     ],
     assistants: 'Both lab assistants we interviewed get called over many times a session, often for a question they just answered at another PC.',
-    source: 'Survey of 45 BINUS Computer Science students, 27 November 2026. Observation of classes LA08 and LB08, 60 students, September to November 2026. Interviews with two lab assistants, 9 November 2026.',
+    source: 'Survey of 250 BINUS Computer Science students in two rounds: 45 on 27 November and 205 from 28 November to 10 December 2026; % who agree (4 or 5). Observation of classes LA08 and LB08, 60 students, September to November 2026. Interviews with two lab assistants, 9 November 2026.',
   },
   how: {
     title: 'One click sends a Flare',
@@ -43,13 +43,13 @@ export const en = {
     steps: [
       {
         title: 'Ask privately',
-        text: 'The student on PC 14 clicks Send a Flare and can add a short question. Nothing appears on any classmate’s screen.',
+        text: 'The student on PC 14 clicks Send a Flare and can add a short question. Nothing appears on any classmate’s screen. Cancelling asks first, so a misclick never costs a place in line.',
         img: 'student-send-flare',
         alt: 'Student screen with a Send a Flare button and an optional question: “Task 3: my CSS file is not loading”',
       },
       {
         title: 'Get help in a fair order',
-        text: 'The Flare lights up on the assistant’s Lab Chart, a live map of all 40 seats. Oldest Flare first, and one assistant claims it so the other doesn’t walk over too.',
+        text: 'The Flare lights up on the assistant’s Lab Chart, a live map of all 40 seats. Oldest Flare first, and one assistant claims it so the other doesn’t walk over too. Releasing it back to the queue asks first as well.',
         img: 'assistant-console',
         alt: 'Assistant console: the Lab Chart of 40 seats on the left, a queue of Flares with wait timers on the right',
       },
@@ -116,6 +116,7 @@ export const en = {
       { date: '27 Sep – 9 Nov', text: 'Observed classes LA08 and LB08' },
       { date: '9 Nov', text: 'Interviewed two BINUS lab assistants' },
       { date: '27 Nov', text: 'Surveyed 45 Computer Science students' },
+      { date: '28 Nov – 10 Dec', text: 'Surveyed 205 more, 250 students in total' },
       { date: '12 – 15 Dec', text: 'Mini-lab trial with 6 to 10 volunteer classmates' },
       { date: '16 Dec', text: 'Final Day' },
     ],
@@ -166,11 +167,11 @@ export const id: Strings = {
     lede: 'Satu lab komputer BINUS punya sekitar 40 PC dan dua asisten lab. Kalau mahasiswa bingung, satu-satunya cara bertanya adalah angkat tangan atau memanggil asisten, di depan semua orang.',
     stats: [
       { value: '3 dari 4', text: 'mahasiswa yang bingung di dua kelas yang kami amati memilih diam daripada angkat tangan' },
-      { value: '36%', text: 'mahasiswa yang kami survei kadang tidak bertanya, padahal sedang bingung' },
-      { value: '49%', text: 'ingin tahu urutan antrean mereka saat bertanya' },
+      { value: '64%', text: 'dari 250 mahasiswa yang kami survei kadang memilih tidak bertanya, padahal sedang bingung' },
+      { value: '69%', text: 'perlu tahu urutan antrean untuk memperkirakan berapa lama menunggu' },
     ],
     assistants: 'Kedua asisten lab yang kami wawancarai dipanggil berkali-kali setiap sesi, sering untuk pertanyaan yang baru saja mereka jawab di PC lain.',
-    source: 'Survei 45 mahasiswa Computer Science BINUS, 27 November 2026. Observasi kelas LA08 dan LB08, 60 mahasiswa, September sampai November 2026. Wawancara dengan dua asisten lab, 9 November 2026.',
+    source: 'Survei 250 mahasiswa Computer Science BINUS dalam dua putaran: 45 orang pada 27 November dan 205 orang pada 28 November sampai 10 Desember 2026; % yang setuju (4 atau 5). Observasi kelas LA08 dan LB08, 60 mahasiswa, September sampai November 2026. Wawancara dengan dua asisten lab, 9 November 2026.',
   },
   how: {
     title: 'Satu klik mengirim Flare',
@@ -178,13 +179,13 @@ export const id: Strings = {
     steps: [
       {
         title: 'Bertanya secara pribadi',
-        text: 'Mahasiswa di PC 14 mengklik Send a Flare dan bisa menambahkan pertanyaan singkat. Tidak ada yang muncul di layar teman sekelasnya.',
+        text: 'Mahasiswa di PC 14 mengklik Send a Flare dan bisa menambahkan pertanyaan singkat. Tidak ada yang muncul di layar teman sekelasnya. Membatalkan Flare selalu minta konfirmasi dulu, jadi salah klik tidak membuat urutan antrean hilang.',
         img: 'student-send-flare',
         alt: 'Layar mahasiswa dengan tombol Send a Flare dan pertanyaan opsional: “Task 3: my CSS file is not loading”',
       },
       {
         title: 'Dibantu sesuai urutan',
-        text: 'Flare menyala di Lab Chart milik asisten, peta langsung dari 40 kursi. Flare paling lama didahulukan, dan satu asisten mengambilnya supaya asisten lain tidak ikut datang.',
+        text: 'Flare menyala di Lab Chart milik asisten, peta langsung dari 40 kursi. Flare paling lama didahulukan, dan satu asisten mengambilnya supaya asisten lain tidak ikut datang. Mengembalikan Flare ke antrean juga minta konfirmasi dulu.',
         img: 'assistant-console',
         alt: 'Konsol asisten: Lab Chart 40 kursi di kiri, antrean Flare dengan waktu tunggu di kanan',
       },
@@ -251,6 +252,7 @@ export const id: Strings = {
       { date: '27 Sep – 9 Nov', text: 'Mengamati kelas LA08 dan LB08' },
       { date: '9 Nov', text: 'Mewawancarai dua asisten lab BINUS' },
       { date: '27 Nov', text: 'Menyurvei 45 mahasiswa Computer Science' },
+      { date: '28 Nov – 10 Des', text: 'Menyurvei 205 mahasiswa lagi, total 250' },
       { date: '12 – 15 Des', text: 'Uji coba mini-lab dengan 6 sampai 10 teman sekelas' },
       { date: '16 Des', text: 'Final Day' },
     ],
