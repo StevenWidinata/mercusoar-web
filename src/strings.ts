@@ -125,8 +125,8 @@ export const en = {
       { date: '27 Nov', text: 'Surveyed 45 Computer Science students' },
       { date: '28 Nov – 10 Dec', text: 'Surveyed 205 more, 250 students in total' },
       { date: '12 – 15 Dec', text: 'Mini-lab trial with 6 to 10 volunteer classmates' },
-      { date: '16 Dec', text: 'Final Day' },
       { date: '17 Dec', text: 'Version 0.4.0: screen control with a second approval, a faster Beam, and a question on every Flare' },
+      { date: '19 Dec', text: 'Final Day' },
     ],
     nextTitle: 'Next',
     next: [
@@ -268,8 +268,8 @@ export const id: Strings = {
       { date: '27 Nov', text: 'Menyurvei 45 mahasiswa Computer Science' },
       { date: '28 Nov – 10 Des', text: 'Menyurvei 205 mahasiswa lagi, total 250' },
       { date: '12 – 15 Des', text: 'Uji coba mini-lab dengan 6 sampai 10 teman sekelas' },
-      { date: '16 Des', text: 'Final Day' },
       { date: '17 Des', text: 'Versi 0.4.0: kendali layar dengan persetujuan kedua, Beam yang lebih cepat, dan pertanyaan di setiap Flare' },
+      { date: '19 Des', text: 'Final Day' },
     ],
     nextTitle: 'Berikutnya',
     next: [
