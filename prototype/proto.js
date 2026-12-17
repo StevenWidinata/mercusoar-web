@@ -1,5 +1,5 @@
 // Mercusoar clickable prototype. Simulates the hub in the page: no network.
-// Screens mirror the real app v0.4.0 (app/src/screens and app/src/components):
+// Screens mirror the real app v0.5.0 (app/src/screens and app/src/components):
 // same markup, class names and words. Only the session summary is planned.
 
 const LOGO = '<svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 7 L3 3 L3 11 Z" fill="#ffc857" opacity=".55"/><path d="M16 7 L29 3 L29 11 Z" fill="#ffc857" opacity=".55"/><rect x="13" y="5" width="6" height="5" rx="1" fill="#ffc857"/><path d="M12 10 H20 L22 28 H10 Z" fill="#f7f9fb"/><path d="M11.4 16 H20.6 L20.9 19 H11.1 Z" fill="#13a89e"/><path d="M4 29 Q8 27 12 29 T20 29 T28 29" stroke="#13a89e" stroke-width="2" fill="none"/></svg>';
@@ -33,6 +33,7 @@ function reset() {
     // Beam, as the assistant sees it: null | asking | viewing | declined | ended
     beam: null, beamReason: null,
     control: "off", controlReason: null, // off | asking | on
+    locked: false, // in control, with the keyboard and mouse on the student's PC
     hint: null, // last hint sent
     barCompact: false, // the student minimized the sharing bar
     assistMin: false, // the assistant minimized the Beam view
@@ -124,7 +125,9 @@ const A = {
     document.getElementById("beam-hint").value = "";
     render();
   },
-  fix() { if (S.control !== "on") return; S.fixed = true; S.done.add("fix"); render(); },
+  // keylock.rs: a tap on Alt leaves and enters; a click on the screen only enters.
+  tapAlt() { if (S.control !== "on" || S.assistMin) return; S.locked = !S.locked; render(); },
+  fix() { if (S.control !== "on") return; if (!S.locked) return A.tapAlt(); S.fixed = true; S.done.add("fix"); render(); },
 
   // Beam, student side
   allow() { S.beam = "viewing"; S.done.add("allow"); render(); },
@@ -132,7 +135,7 @@ const A = {
   studentStop() { endBeam("The student stopped sharing."); render(); },
   barMin() { S.barCompact = true; render(); },
   barShow() { S.barCompact = false; render(); },
-  allowControl() { S.control = "on"; S.done.add("allowControl"); render(); },
+  allowControl() { S.control = "on"; S.locked = true; S.done.add("allowControl"); render(); },
   denyControl() { S.control = "off"; S.controlReason = "The student said no to control."; render(); },
   stopControl() { S.control = "off"; S.controlReason = "The student took back control."; render(); },
 
@@ -332,7 +335,7 @@ function waitText() {
 
 /** BeamPanel.tsx: the student's screen over the whole window, or minimized to a corner. */
 function beamHTML() {
-  const live = sharing(), controlling = live && S.control === "on";
+  const live = sharing(), controlling = live && S.control === "on", active = controlling && S.locked;
   const picture = live ? mockScreen(controlling) : `<p class="beam-wait">${waitText()}</p>`;
   const f = S.flares.find((x) => x.pc === ME);
   if (S.assistMin) {
@@ -354,9 +357,11 @@ function beamHTML() {
       <button class="btn-small" data-a="minimize" title="Shrink to a corner and use the queue">Minimize</button>
       ${beamOpen() ? `<button class="btn-stop" data-a="stopBeam">Stop</button>` : `<button class="btn-small" data-a="closeBeam">Close</button>`}
     </header>
-    ${controlling ? `<p class="beam-control-note">Your clicks, scrolling and keys go to PC ${ME} while the screen has focus. Click the screen to type.</p>` : ""}
+    ${controlling ? `<p class="beam-control-note">${active
+      ? `Your mouse and keyboard are on PC ${ME}, also the Windows key. Tap <kbd>Alt</kbd> to get out.`
+      : `Your mouse and keyboard are back on this PC. Tap <kbd>Alt</kbd> or click the screen to control PC ${ME} again.`}</p>` : ""}
     ${live && S.control === "off" && S.controlReason ? `<p class="beam-control-note muted">${S.controlReason}</p>` : ""}
-    <div class="beam-screen ${controlling ? "controlling" : ""}">${picture}</div>
+    <div class="beam-screen ${active ? "controlling" : ""}" ${controlling && !active ? `data-a="tapAlt"` : ""}>${picture}</div>
     ${live ? `<form class="beam-hint-form" data-form="hint">
       <label for="beam-hint" class="field-label">Hint for the student <span class="muted">(only PC ${ME} sees it)</span></label>
       <div class="beam-hint-row"><input id="beam-hint" maxlength="${MAX_HINT}" value="Check the href on line 6: style.css is in the css folder">
@@ -436,6 +441,17 @@ document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
   if (S.projector) A.closeProjector();
   else if (S.confirm) A.keep();
+});
+// A tap on Alt, with no other key in between. In a browser the Windows key and
+// Alt+Tab stay with this PC; only the real app can lock them.
+let altAlone = false;
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Alt") altAlone = false;
+  else if (S.control === "on") { altAlone = true; e.preventDefault(); }
+});
+document.addEventListener("keyup", (e) => {
+  if (e.key !== "Alt" || !altAlone) return;
+  altAlone = false; e.preventDefault(); A.tapAlt();
 });
 document.getElementById("reset").addEventListener("click", reset);
 // Wait timers count up, like the real console. Only the numbers change, so focus stays put.

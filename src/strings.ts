@@ -55,7 +55,7 @@ export const en = {
       },
       {
         title: 'See the screen, with permission',
-        text: 'The assistant who took the Flare can ask to see that student’s screen. Nothing is shown until the student presses Allow, and a bar with a Stop button stays on their screen. The assistant sees it live, sends a hint only that student sees, and after a second Allow can click and type to show the fix.',
+        text: 'The assistant who took the Flare can ask to see that student’s screen. Nothing is shown until the student presses Allow, and a bar with a Stop button stays on their screen. The assistant sees it live, sends a hint only that student sees, and after a second Allow can click and type to show the fix. On slow Wi-Fi the picture gets a little blurry instead of falling behind.',
         img: 'beam-view',
         alt: 'Beam: PC 14’s code editor shown live to the assistant, with Request control, Minimize and Stop buttons and the hint that was sent',
       },
@@ -94,7 +94,7 @@ export const en = {
       'Run Mercusoar-Setup-x64.exe. It installs for your user only, so you don’t need admin rights.',
       'If Windows says “Windows protected your PC”, click More info, then Run anyway. The installer isn’t code-signed yet.',
       'To try it on one laptop, open Mercusoar twice. Make the first window Lab assistant, Front (PC 1), which hosts the hub. Join from the second window as a student.',
-      'For a demo, click Add 5 simulated students on the assistant screen to fill the lab. Show screen control with the student on a second laptop.',
+      'For a demo, click Add 5 simulated students on the assistant screen to fill the lab. Show screen control with the student on a second laptop. Use the same version on every PC; tap Alt to take your keyboard back.',
     ],
     more: 'More ways to look',
     links: {
@@ -125,7 +125,7 @@ export const en = {
       { date: '27 Nov', text: 'Surveyed 45 Computer Science students' },
       { date: '28 Nov – 10 Dec', text: 'Surveyed 205 more, 250 students in total' },
       { date: '12 – 15 Dec', text: 'Mini-lab trial with 6 to 10 volunteer classmates' },
-      { date: '17 Dec', text: 'Version 0.4.0: screen control with a second approval, a faster Beam, and a question on every Flare' },
+      { date: '17 Dec', text: 'Versions 0.4.0 and 0.5.0: screen control with a second approval, a Beam that stays live on slow networks, and a question on every Flare' },
       { date: '19 Dec', text: 'Final Day' },
     ],
     nextTitle: 'Next',
@@ -198,7 +198,7 @@ export const id: Strings = {
       },
       {
         title: 'Melihat layar, dengan izin',
-        text: 'Asisten yang mengambil Flare bisa meminta untuk melihat layar mahasiswa itu. Tidak ada yang ditampilkan sampai mahasiswa menekan Allow, dan bilah dengan tombol Stop tetap ada di layarnya. Asisten melihat layarnya secara langsung, mengirim petunjuk yang hanya dilihat mahasiswa itu, dan setelah Allow kedua bisa mengklik dan mengetik untuk menunjukkan perbaikannya.',
+        text: 'Asisten yang mengambil Flare bisa meminta untuk melihat layar mahasiswa itu. Tidak ada yang ditampilkan sampai mahasiswa menekan Allow, dan bilah dengan tombol Stop tetap ada di layarnya. Asisten melihat layarnya secara langsung, mengirim petunjuk yang hanya dilihat mahasiswa itu, dan setelah Allow kedua bisa mengklik dan mengetik untuk menunjukkan perbaikannya. Di Wi-Fi yang lambat, gambarnya sedikit buram, tapi tidak tertinggal.',
         img: 'beam-view',
         alt: 'Beam: editor kode PC 14 ditampilkan langsung ke asisten, dengan tombol Request control, Minimize dan Stop serta petunjuk yang sudah dikirim',
       },
@@ -237,7 +237,7 @@ export const id: Strings = {
       'Jalankan Mercusoar-Setup-x64.exe. Aplikasi terpasang untuk akunmu saja, jadi tidak perlu hak admin.',
       'Kalau Windows menampilkan “Windows protected your PC”, klik More info, lalu Run anyway. Installer-nya belum punya tanda tangan digital.',
       'Untuk mencoba di satu laptop, buka Mercusoar dua kali. Jadikan jendela pertama Lab assistant, Front (PC 1), yang menjalankan hub. Gabung dari jendela kedua sebagai mahasiswa.',
-      'Untuk demo, klik Add 5 simulated students di layar asisten untuk mengisi lab. Tunjukkan kendali layar dengan mahasiswa di laptop kedua.',
+      'Untuk demo, klik Add 5 simulated students di layar asisten untuk mengisi lab. Tunjukkan kendali layar dengan mahasiswa di laptop kedua. Pakai versi yang sama di semua PC; tekan Alt untuk mengambil kembali keyboard-mu.',
     ],
     more: 'Cara lain untuk melihat',
     links: {
@@ -268,7 +268,7 @@ export const id: Strings = {
       { date: '27 Nov', text: 'Menyurvei 45 mahasiswa Computer Science' },
       { date: '28 Nov – 10 Des', text: 'Menyurvei 205 mahasiswa lagi, total 250' },
       { date: '12 – 15 Des', text: 'Uji coba mini-lab dengan 6 sampai 10 teman sekelas' },
-      { date: '17 Des', text: 'Versi 0.4.0: kendali layar dengan persetujuan kedua, Beam yang lebih cepat, dan pertanyaan di setiap Flare' },
+      { date: '17 Des', text: 'Versi 0.4.0 dan 0.5.0: kendali layar dengan persetujuan kedua, Beam yang tetap langsung di jaringan lambat, dan pertanyaan di setiap Flare' },
       { date: '19 Des', text: 'Final Day' },
     ],
     nextTitle: 'Berikutnya',
