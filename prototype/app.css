@@ -1,4 +1,4 @@
-/* Copy of the real app's App.css + screens.css at v0.5.0 (Jonathanjeheskiel/Mercusoar, app/src).
+/* Copy of the real app's App.css + screens.css at v0.5.2 (Jonathanjeheskiel/Mercusoar, app/src).
    Do not edit here: copy them again when the app changes. */
 /* ===== Mercusoar design tokens =====
    Change colors here, never inside components. */
@@ -159,7 +159,6 @@ input[aria-invalid="true"] { border-color: var(--color-error); }
 }
 
 input::placeholder { color: var(--color-text-muted); opacity: 0.6; }
-
 /* Styles for the student and assistant screens.
    Colors and spacing come from the tokens in App.css. */
 
@@ -249,6 +248,23 @@ textarea {
 .status-eyebrow { margin: 0; font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
 .status-eyebrow.wait { color: var(--color-amber); }
 .status-eyebrow.ok { color: var(--color-teal); }
+/* The student's queue number: the same #N the assistants see. */
+.queue-head-student { display: flex; align-items: center; gap: var(--space-4); }
+.queue-number {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 84px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  border: 2px solid currentColor;
+  line-height: 1.1;
+}
+.queue-number.wait { color: var(--color-amber); }
+.queue-number.ok { color: var(--color-teal); }
+.queue-number-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.queue-number strong { font-size: 2.25rem; font-weight: 800; }
 .your-question {
   margin: 0;
   padding: var(--space-3) var(--space-4);
@@ -277,7 +293,6 @@ textarea {
 .hub-fingerprint p { margin: var(--space-2) 0 0; }
 .fingerprint { user-select: all; overflow-wrap: anywhere; }
 .logbook-strip { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
-.export-path { user-select: all; overflow-wrap: anywhere; }
 .task-input { max-width: 8rem; }
 
 .assistant-layout {
@@ -648,3 +663,4 @@ textarea {
 .confirm-small .confirm-d { font-size: 0.8rem; }
 .btn-danger { color: var(--color-error); border-color: rgb(255 154 138 / 0.55); }
 .btn-danger:hover { border-color: var(--color-error); background: rgb(255 154 138 / 0.1); }
+

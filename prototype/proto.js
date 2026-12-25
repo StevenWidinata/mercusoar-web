@@ -1,5 +1,5 @@
 // Mercusoar clickable prototype. Simulates the hub in the page: no network.
-// Screens mirror the real app v0.5.0 (app/src/screens and app/src/components):
+// Screens mirror the real app v0.5.2 (app/src/screens and app/src/components):
 // same markup, class names and words. Only the session summary is planned.
 
 const LOGO = '<svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 7 L3 3 L3 11 Z" fill="#ffc857" opacity=".55"/><path d="M16 7 L29 3 L29 11 Z" fill="#ffc857" opacity=".55"/><rect x="13" y="5" width="6" height="5" rx="1" fill="#ffc857"/><path d="M12 10 H20 L22 28 H10 Z" fill="#f7f9fb"/><path d="M11.4 16 H20.6 L20.9 19 H11.1 Z" fill="#13a89e"/><path d="M4 29 Q8 27 12 29 T20 29 T28 29" stroke="#13a89e" stroke-width="2" fill="none"/></svg>';
@@ -38,6 +38,7 @@ function reset() {
     barCompact: false, // the student minimized the sharing bar
     assistMin: false, // the assistant minimized the Beam view
     zoom: "fit", fixed: false,
+    exported: null, // { flares, note }: the last Logbook export (simulated)
     view: "console", projector: null, done: new Set(), log: [],
     confirm: null, // null | "cancel" | { release: id }: asking before an action that can't be undone
   };
@@ -138,6 +139,11 @@ const A = {
   allowControl() { S.control = "on"; S.locked = true; S.done.add("allowControl"); render(); },
   denyControl() { S.control = "off"; S.controlReason = "The student said no to control."; render(); },
   stopControl() { S.control = "off"; S.controlReason = "The student took back control."; render(); },
+
+  // Logbook export. A web page can't open Excel or File Explorer, so it says what the app does.
+  exportLogbook() { S.exported = { flares: S.nextId - 1, note: "" }; render(); },
+  openFile() { S.exported.note = "In the app, the CSV now opens in Excel, or the PC's app for CSV files."; render(); },
+  showFolder() { S.exported.note = "In the app, File Explorer now opens with the CSV selected."; render(); },
 
   view(v) { S.view = v; if (v === "summary") S.done.add("summary"); render(); },
   again() { S.student = "form"; S.question = ""; S.task = ""; S.fixed = false; S.beam = null; render(); },
@@ -242,10 +248,13 @@ function studentHTML() {
       <p class="tip">Try it: press Send a Flare with the question empty first, then type one.</p>
     </form>`;
   } else if (S.student === "waiting" && f) {
-    const pos = position();
+    const pos = position(), ahead = pos - 1;
     card = `<div class="status-block">
-      <p class="status-eyebrow wait">Flare sent</p>
-      <h1>${pos === 1 ? "You're next in line" : `You're #${pos} in line`}</h1>
+      <div class="queue-head-student">
+        <p class="queue-number wait" aria-label="Queue number ${pos}"><span class="queue-number-label">Queue</span><strong>#${pos}</strong></p>
+        <p class="status-eyebrow wait">Flare sent</p>
+      </div>
+      <h1>${ahead === 0 ? "You're next in line" : `${ahead} ${ahead === 1 ? "Flare" : "Flares"} ahead of you`}</h1>
       ${f.task ? `<p class="task-tag">Task ${f.task}</p>` : ""}
       <p class="your-question">“${esc(f.question)}”</p>
       ${S.confirm === "cancel"
@@ -254,8 +263,12 @@ function studentHTML() {
       <p class="tip">Now press “I’ll take it” on PC 14 in the assistant’s queue.</p>
     </div>`;
   } else if (S.student === "helped" && f) {
+    const pos = position();
     card = `<div class="status-block">
-      <p class="status-eyebrow ok">Help is on the way</p>
+      <div class="queue-head-student">
+        <p class="queue-number ok" aria-label="Queue number ${pos}"><span class="queue-number-label">Queue</span><strong>#${pos}</strong></p>
+        <p class="status-eyebrow ok">Help is on the way</p>
+      </div>
       <h1>The Front assistant is helping you</h1>
       ${f.task ? `<p class="task-tag">Task ${f.task}</p>` : ""}
       <p class="your-question">“${esc(f.question)}”</p>
@@ -385,10 +398,21 @@ function summaryHTML() {
     <p class="help" style="margin-top:12px">Simulated session in this prototype. The Logbook already records every Flare and exports it as CSV; this summary view is planned.</p></section></div>`;
 }
 
+/** The Logbook part of the hub strip (AssistantScreen.tsx). */
+function logbookHTML() {
+  const x = S.exported;
+  return `<div class="hub-strip"><div class="logbook-strip">
+    <span class="muted">Logbook on: every Flare is recorded on this PC.</span>
+    <button class="btn-small" data-a="exportLogbook">Export Logbook (CSV)</button>
+    ${x ? `<span role="status">Saved ${x.flares} Flare${x.flares === 1 ? "" : "s"} in Documents\\Mercusoar</span>
+    <button class="btn-small" data-a="openFile">Open file</button><button class="btn-small" data-a="showFolder">Show in folder</button>` : ""}
+    ${x?.note ? `<p class="tip" role="status">${x.note}</p>` : ""}</div></div>`;
+}
+
 function assistantHTML() {
   let body;
   if (S.view === "summary") body = summaryHTML();
-  else body = `<div class="assistant-layout">
+  else body = `${logbookHTML()}<div class="assistant-layout">
       <section class="card"><h2>Lab Chart</h2>${chartHTML()}</section>
       <section class="card queue-card"><h2>Queue <span class="muted">${S.flares.length} open · ${S.flares.filter((f) => !f.claimedBy).length} waiting</span></h2>${queueHTML()}</section></div>`;
   const beam = S.beam !== null && S.view === "console" ? beamHTML() : "";

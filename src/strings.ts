@@ -116,8 +116,8 @@ export const en = {
     ],
   },
   competition: {
-    title: 'Built for STACK 2026',
-    lede: 'Mercusoar is our entry for STACK 2026 by GDGoC ITB, in Case 1: Smarter Campus and Learning.',
+    title: '2nd place at STACK 2026',
+    lede: 'We built Mercusoar for STACK 2026 by GDGoC ITB, in Case 1: Smarter Campus and Learning.',
     timelineTitle: 'So far',
     timeline: [
       { date: '27 Sep – 9 Nov', text: 'Observed classes LA08 and LB08' },
@@ -126,7 +126,8 @@ export const en = {
       { date: '28 Nov – 10 Dec', text: 'Surveyed 205 more, 250 students in total' },
       { date: '12 – 15 Dec', text: 'Mini-lab trial with 6 to 10 volunteer classmates' },
       { date: '17 Dec', text: 'Versions 0.4.0 and 0.5.0: screen control with a second approval, a Beam that stays live on slow networks, and a question on every Flare' },
-      { date: '19 Dec', text: 'Final Day' },
+      { date: '18 Dec', text: 'Versions 0.5.1 and 0.5.2: students see their queue number, and the exported Logbook opens in one click' },
+      { date: '19 Dec', text: 'Final Day, where Mercusoar took 2nd place' },
     ],
     nextTitle: 'Next',
     next: [
@@ -259,8 +260,8 @@ export const id: Strings = {
     ],
   },
   competition: {
-    title: 'Dibuat untuk STACK 2026',
-    lede: 'Mercusoar adalah karya kami untuk STACK 2026 oleh GDGoC ITB, di Case 1: Smarter Campus and Learning.',
+    title: 'Juara 2 di STACK 2026',
+    lede: 'Kami membuat Mercusoar untuk STACK 2026 oleh GDGoC ITB, di Case 1: Smarter Campus and Learning.',
     timelineTitle: 'Sejauh ini',
     timeline: [
       { date: '27 Sep – 9 Nov', text: 'Mengamati kelas LA08 dan LB08' },
@@ -269,7 +270,8 @@ export const id: Strings = {
       { date: '28 Nov – 10 Des', text: 'Menyurvei 205 mahasiswa lagi, total 250' },
       { date: '12 – 15 Des', text: 'Uji coba mini-lab dengan 6 sampai 10 teman sekelas' },
       { date: '17 Des', text: 'Versi 0.4.0 dan 0.5.0: kendali layar dengan persetujuan kedua, Beam yang tetap langsung di jaringan lambat, dan pertanyaan di setiap Flare' },
-      { date: '19 Des', text: 'Final Day' },
+      { date: '18 Des', text: 'Versi 0.5.1 dan 0.5.2: mahasiswa melihat nomor antreannya, dan Logbook yang diekspor terbuka dengan satu klik' },
+      { date: '19 Des', text: 'Final Day, Mercusoar meraih juara 2' },
     ],
     nextTitle: 'Berikutnya',
     next: [
